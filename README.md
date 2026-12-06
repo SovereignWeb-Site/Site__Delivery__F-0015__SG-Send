@@ -4,6 +4,8 @@ F-0015: SG/Send as it is today: a go-to-market pack (a sourced feature list, wha
 
 **State:** on the Factory board (row `sgsend-go-to-market`), Check passed by the critic (e99faf5); not signed off; open points with Dinis. Nothing here is published (Pages off) until Dinis reviews the exact version. `delivery.json` already names this repository as its base address.
 
+**Not live yet:** the `base_url` address in `delivery.json` does not serve anything: Pages is off and publishing waits on Dinis's yes on the exact version. Please do not share that address yet.
+
 ## Where this came from
 Moved on 6 Dec 2026 from SovereignWeb-Site/Site__Factory, dev at a252b29, at Dinis's yes (move plan: SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/move-plan.md). Site__Factory's git history was not rewritten: the same files are there up to a252b29.
 
