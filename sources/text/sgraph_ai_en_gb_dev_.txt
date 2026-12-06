@@ -1,0 +1,68 @@
+URL: https://sgraph.ai/en-gb/dev/
+TITLE: Dev — sgraph.ai
+STATUS: 200
+FETCHED: 2026-12-05T11:26:05.346Z
+
+
+
+      SG/Send
+
+    How it WorksVaultsSecurityLibraryToolsPricing
+
+        Open with token →
+
+          D
+
+            Sub-site · sgraph.ai/dev
+
+            Dev
+
+            Developer documentation — agent workflow, vault architecture, and project status.
+
+            DEVLIBRARY
+
+            ⌘K
+
+      ← Dev
+
+        DEV TREE
+        9
+
+            Project Status
+
+            Tools
+
+            Status
+
+        v0.2.0 · prod
+
+    sgraph.ai / Dev
+
+    Dev
+
+    Developer documentation — the two-agent operating model, Email-FS protocol, vault architecture, and agent onboarding guides.
+
+            Project Status
+            4
+
+            Workstreams & Tasks
+Issues
+Agents
+Release History
+
+            Tools
+            2
+
+            Open Vaults Directory
+CI / GitHub Actions
+
+            Status
+            3
+
+            Workstreams
+Issues
+Agents
+
+  © 2026 SGraph AI Ltd.
+  sgraph.ai/dev · site v0.2.0 · dev v3.4.0
+

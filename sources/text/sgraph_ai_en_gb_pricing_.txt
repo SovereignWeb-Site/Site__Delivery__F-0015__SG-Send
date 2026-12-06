@@ -1,0 +1,164 @@
+URL: https://sgraph.ai/en-gb/pricing/
+TITLE: Pricing — SG/Send
+STATUS: 200
+FETCHED: 2026-12-05T11:25:34.943Z
+
+
+
+      SG/Send
+
+    How it WorksVaultsSecurityLibraryToolsPricing
+
+        Open with token →
+
+  🇬🇧 EN-GB 
+
+    The price of encrypted infrastructure.
+
+      On any cloud, at any scale. Start with a £5 credit pack.
+      Deploy your own server on AWS for full control.
+
+        Seven deployment targets, one codebase, same encryption everywhere.
+
+        Lambda → Fargate → EC2 → Docker → GCP → CLI → Self-hosted.
+        Client-side AES-256-GCM in every target. The server is always blind.
+
+          Available today
+
+          Starter Pack
+
+            Everything you need to start sending encrypted files and running your first
+            agentic vault workflow.
+
+            £5
+            one-time credit pack
+
+              ✓
+              Credits for encrypted file transfers
+
+              ✓
+              Vault create, push, pull operations
+
+              ✓
+              Agent API calls (send/receive endpoints)
+
+              ✓
+              No account required to receive files
+
+              ✓
+              AES-256-GCM encryption — server never sees plaintext
+
+            Buy Starter Pack — £5 →
+
+            Coming soon
+
+          AWS Marketplace AMIs
+
+            Three one-click-deployable AMIs. Spin up the agentic infrastructure stack
+            inside your own AWS account.
+
+              🎭
+              Playwright Service — Declarative browser automation API,
+              MITM proxy, full traffic observability
+
+              🔐
+              SG/Send Server — Self-hosted encrypted vault server,
+              in-memory / EBS / S3 backends
+
+              🛠
+              Tools Suite — AI tools portal, client-side execution,
+              Ollama support for air-gapped operation
+
+              ✓
+              Pricing on the Marketplace listing page
+
+              ✓
+              Free tier available; paid tiers per instance or per API call
+
+            Register your interest and we'll notify you when each AMI goes live.
+
+            Register Interest →
+
+          Full control
+
+          Enterprise / Self-hosted
+
+            Deploy SG/Send inside your own AWS account, your own VPC,
+            under your own security controls and billing.
+
+              ✓
+              Full source code — audit, extend, or fork
+
+              ✓
+              Data never leaves your infrastructure
+
+              ✓
+              Lambda, Fargate, EC2, Docker, or GCP — your choice
+
+              ✓
+              Storage backends: in-memory, EBS disk, or S3
+
+              ✓
+              Connect to your own Ollama or OpenRouter instance
+
+              ✓
+              Pricing: your AWS compute costs only (open source)
+
+            Talk to us about deployment →
+
+      Common questions
+
+          Can I receive files without an account?
+          ▼
+
+          Does SG/Send see my files?
+          ▼
+
+          What is a vault? How is it different from a file transfer?
+          ▼
+
+          Can I deploy this on my own infrastructure?
+          ▼
+
+          What are agents? Can non-human agents use SG/Send?
+          ▼
+
+          SG/Send
+
+        Version-controlled, client-encrypted vaults.
+For humans and agents.
+
+        Product
+
+          How it Works
+
+          Vaults
+
+          Security
+
+          Pricing
+
+          Tools
+
+        Developers
+
+          Vaults & SGit
+
+          SGit CLI
+
+          Open App
+
+          Source Code
+
+        Legal
+
+          Privacy
+
+          Terms
+
+          Security
+
+      © 2026 SGraph AI Ltd. Released under CC BY 4.0 where applicable.
+
+      Open SG/Send →
+

@@ -1,0 +1,81 @@
+URL: https://dev.send.sgraph.ai/en-gb/
+TITLE: SG/Send — Zero-knowledge encrypted file sharing
+STATUS: 200
+FETCHED: 2026-12-05T11:25:04.157Z
+
+
+
+                        SG/Send
+                    Beta
+                    Your files, your keys, your privacy
+
+                    sgraph.ai
+
+                    🇬🇧 EN-GB 
+
+                    🔒
+
+                    Beta Access
+
+                        Enter your access token to start sending files.
+
+                        👁
+
+                    Go
+
+                Your token is saved in this browser only. If you switch browsers or devices, you’ll need to enter it again.
+
+                Join the Early Access Programme
+
+                    Sign up to get notified when SGraph Send is available.
+
+                        Sign Up
+
+                Test Files
+
+                Drag a file into the upload zone, or click to download.
+
+                    test-text.txt
+                    508 B
+
+                { }
+
+                    test-data.json
+                    460 B
+
+                </>
+
+                    test-page.html
+                    1.9 KB
+
+                    test-image.png
+                    522 B
+
+                    test-photo-2.png
+                    10.4 KB
+
+                PDF
+
+                    test-document.pdf
+                    933 B
+
+                MD
+
+                    test-readme.md
+                    1.0 KB
+
+                4 test images
+                click to load
+
+                Test folder
+                all 7 files
+
+                To test folder upload, drag any folder from your desktop into the upload zone.
+
+        This is a beta service. Do not upload confidential or illegal content.
+
+                    Powered by
+                    SGraph
+
+                v0.33.50  ·  UI v0.3.2
+

@@ -1,0 +1,1 @@
+Rejected 11:45Z 5 Dec 2026: recorded on dev.send.sgraph.ai (v0.33.50). cl-8.decisions (2e15d44) set production send.sgraph.ai (v0.28.0) as today's baseline, with dev in a 'not yet live' list. Replaced by the production recording in flows/transfer/. Secrets blurred as in the kept take.

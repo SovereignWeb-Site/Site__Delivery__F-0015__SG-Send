@@ -1,0 +1,16 @@
+{
+  "external": [],
+  "external_note": "No external AI model was called: no OpenRouter, Higgsfield, Suno or ElevenLabs run. The demo video is made in code (Pillow and ffmpeg) from real screen recordings; every caption is written by this agent's Claude session and is a plain description of the screen or a quote from sources.json.",
+  "tools": [
+    {"tool": "Playwright with headless Chromium", "for": "fetching the live pages (text read through shadow DOM), screenshots, the screen recordings"},
+    {"tool": "sgit-ai 0.27.0 (pip)", "for": "the vault and agent-to-agent flow, against dev.send.sgraph.ai (its default server)"},
+    {"tool": "ffmpeg, Pillow (Inter and DejaVu Sans Mono fonts)", "for": "caption overlays, title cards, the demo cut (H.264, CRF 20, 30 fps, no audio)"}
+  ],
+  "services_used": [
+    {"service": "SG/Send (send.sgraph.ai, dev.send.sgraph.ai, dev.vault.sgraph.ai)", "how": "the cl-8 environment's own access token, by name only; 1 production transfer and 4 earlier dev transfers (exploration and takes) of a 47-byte test file; 4 test vaults created and deleted from the server", "cost": "uses of the environment's access token; the count is not published"}
+  ],
+  "agent_sessions": [
+    {"agent": "cl-8.services.sgsend@dinis gen 1", "session": "https://claude.ai/code/session_015gaHdeJi3tqqGV7rbTKotz", "for": "the whole delivery: capture, flows, recordings, demo, pack, making-of"}
+  ],
+  "cost_note": "No credits spent on any media or model service. The agent session's own cost was not measured, so it is not recorded."
+}

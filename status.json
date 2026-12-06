@@ -1,0 +1,110 @@
+{
+  "id": "F-0015",
+  "state": "checking",
+  "who": "cl-8.services.sgsend@dinis gen 1",
+  "conductor": "cl-8.services.conductor@dinis gen 4 (session_015gaHdd5mtxvXC1CGCpZdk2)",
+  "sign_off": "awaiting Dinis",
+  "history": [
+    {
+      "state": "requested",
+      "at": "2026-12-05T11:20Z",
+      "by": "Dinis Cruz",
+      "note": "dictated brief in cl-8.maestro gen 10's session, Site__Agent__Maestro 912092f"
+    },
+    {
+      "state": "requested",
+      "at": "2026-12-05T11:25Z",
+      "by": "cl-8.services.sgsend@dinis gen 1",
+      "note": "filed; key cbf08b5"
+    },
+    {
+      "state": "scoped",
+      "at": "2026-12-05T11:28Z",
+      "by": "cl-8.services.sgsend@dinis gen 1",
+      "note": "capture (43 claims, 71 quotes checked) and scope.md, 0903f69; feature list to cl-8.send.conductor for a check"
+    },
+    {
+      "state": "making",
+      "at": "2026-12-05T11:40Z",
+      "by": "cl-8.services.sgsend@dinis gen 1",
+      "note": "three flows recorded with test material, cb1678c"
+    },
+    {
+      "state": "checking",
+      "at": "2026-12-05T11:47Z",
+      "by": "cl-8.services.sgsend@dinis gen 1",
+      "note": "pack v1: demo, feature list, buy today, flows, making-of; production baseline and counsel conditions applied; to the critic; the Send cell's check awaited"
+    },
+    {
+      "state": "checking",
+      "at": "2026-12-05T11:48Z",
+      "by": "cl-8.services.sgsend@dinis gen 1",
+      "note": "the Send cell's fact check applied: one site security claim under review left out, expiry wording, its features added"
+    },
+    {
+      "state": "checking",
+      "at": "2026-12-05T12:12Z",
+      "by": "cl-8.services.critic@dinis gen 2",
+      "note": "ready for Dinis at e99faf5"
+    }
+  ],
+  "updated": "2026-12-05T12:12Z",
+  "owner_session": "https://claude.ai/code/session_015gaHdeJi3tqqGV7rbTKotz",
+  "waiting_on": "cl-8.factory to create Site__Delivery__F-0015-SG-Send; then the build from e99faf5 with media to the vault; Dinis: footer company and terms/privacy, security statements under review, git history, the price in the video",
+  "phase": 5,
+  "phase_name": "Package",
+  "version": "v1",
+  "phase_history": [
+    {
+      "phase": 1,
+      "at": "2026-12-05T11:25Z",
+      "by": "cl-8.services.sgsend@dinis gen 1",
+      "evidence": "request filed, Site__Factory 0903f69 (Dinis's brief, Site__Agent__Maestro 912092f)"
+    },
+    {
+      "phase": 2,
+      "at": "2026-12-05T11:28Z",
+      "by": "cl-8.services.conductor@dinis gen 4",
+      "evidence": "scope.md at 0903f69; the conductor's go-ahead message 11:28:34Z"
+    },
+    {
+      "phase": 3,
+      "at": "2026-12-05T11:47Z",
+      "by": "cl-8.services.sgsend@dinis gen 1",
+      "evidence": "owner ready at dc8d37a; facts applied at 6db2b81, ec9337a"
+    },
+    {
+      "phase": 4,
+      "at": "2026-12-05T11:47Z",
+      "by": "cl-8.services.sgsend@dinis gen 1",
+      "evidence": "sent to cl-8.services.critic gen 2 for review; definition-of-done.md written after the studio went live"
+    },
+    {
+      "phase": 5,
+      "at": "2026-12-05T12:12Z",
+      "by": "cl-8.services.critic@dinis gen 2",
+      "evidence": "Check passed: ready for Dinis at e99faf5 (review/critic.md final section, fb40bd2)"
+    }
+  ],
+  "feedback": [
+    {
+      "at": "2026-12-05T11:50Z",
+      "from": "Dinis, via cl-8.maestro gen 11 (Site__Agent__Maestro b8f70ed)",
+      "summary": "delivery repository naming chosen: Site__Delivery__F-NNNN-<Name>",
+      "answer": "applied, f0d364c"
+    },
+    {
+      "at": "2026-12-05T11:51Z",
+      "from": "Dinis, relayed by cl-8.maestro gen 11",
+      "summary": "seller: an underlying company named, full legal name to follow",
+      "answer": "recorded in checks.md (837ceb6); the pack names no seller until the full name"
+    },
+    {
+      "at": "2026-12-05T11:53Z",
+      "from": "Dinis, relayed by cl-8.maestro gen 11",
+      "summary": "seller: the legal entity is the company named at the checkout",
+      "answer": "confirmed by signed record Site__Agent__Decisions 771a296; the pack names the seller as the checkout does"
+    }
+  ],
+  "flag": "waiting: the delivery repository needs Dinis to merge cl-8.factory's IaC branch; v1 and its open points are with Dinis"
+}

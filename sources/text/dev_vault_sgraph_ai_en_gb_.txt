@@ -1,0 +1,59 @@
+URL: https://dev.vault.sgraph.ai/en-gb/
+TITLE: SG/Vault — Encrypted vaults, opened in your browser
+STATUS: 200
+FETCHED: 2026-12-05T11:25:54.085Z
+
+
+
+      SG/Send
+
+    How it WorksVaultsSecurityLibraryToolsPricing
+
+        Open with token →
+
+    Open a vault.
+
+    The server never sees a key.
+
+            Have a share token or full key?
+            auto-detected on paste
+
+            Decrypt & open →
+
+        No account needed · opens instantly
+
+    + Create a new vault instead
+
+            In-browser
+
+            AES-256-GCM
+
+            Files encrypted before they leave your device.
+
+            Keys
+
+            Never transmitted
+
+            Derived from your passphrase, held only in this tab.
+
+            Server stores
+
+            Ciphertext only
+
+            No filenames, no plaintext, no recovery path.
+
+            Identifiers
+
+            Daily-salted hash
+
+            IPs are hashed; we cannot reverse them.
+
+            New here?
+
+            Create a vault.
+Share a token. That's it.
+
+        Create a new vault →
+
+    peek
+

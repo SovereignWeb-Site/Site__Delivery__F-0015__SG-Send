@@ -1,0 +1,868 @@
+{
+ "request": "F-0015",
+ "rule": "Every claim below is in the live page's own words, fetched on the date given; anything not on a live page is in 'unknown', never guessed. No price, plan, customer or feature invented.",
+ "fetched_by": "cl-8.services.sgsend@dinis gen 1 (https://claude.ai/code/session_015gaHdeJi3tqqGV7rbTKotz), Playwright Chromium, text read through shadow DOM (the site uses web components), saved in sources/text; full-page screenshots in sources/shots",
+ "pages": [
+  {
+   "id": "send-dev",
+   "url": "https://dev.send.sgraph.ai/en-gb/",
+   "text": "sources/text/dev_send_sgraph_ai_en_gb_.txt",
+   "fetched": "2026-12-05T11:25:04.157Z"
+  },
+  {
+   "id": "send-prod",
+   "url": "https://send.sgraph.ai/en-gb/",
+   "text": "sources/text/send_sgraph_ai_en_gb_.txt",
+   "fetched": "2026-12-05T11:25:40.381Z"
+  },
+  {
+   "id": "home",
+   "url": "https://sgraph.ai/en-gb/",
+   "text": "sources/text/sgraph_ai_en_gb_.txt",
+   "fetched": "2026-12-05T11:25:10.079Z"
+  },
+  {
+   "id": "how",
+   "url": "https://sgraph.ai/en-gb/how-it-works/",
+   "text": "sources/text/sgraph_ai_en_gb_how_it_works_.txt",
+   "fetched": "2026-12-05T11:25:13.992Z"
+  },
+  {
+   "id": "vaults",
+   "url": "https://sgraph.ai/en-gb/vaults/",
+   "text": "sources/text/sgraph_ai_en_gb_vaults_.txt",
+   "fetched": "2026-12-05T11:25:17.726Z"
+  },
+  {
+   "id": "security",
+   "url": "https://sgraph.ai/en-gb/security/",
+   "text": "sources/text/sgraph_ai_en_gb_security_.txt",
+   "fetched": "2026-12-05T11:25:21.508Z"
+  },
+  {
+   "id": "pricing",
+   "url": "https://sgraph.ai/en-gb/pricing/",
+   "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+   "fetched": "2026-12-05T11:25:34.943Z"
+  },
+  {
+   "id": "faq",
+   "url": "https://sgraph.ai/en-gb/pricing/",
+   "text": "sources/text/sgraph_ai_en_gb_pricing_faq.txt",
+   "fetched": "2026-12-05T11:26:53.128Z"
+  },
+  {
+   "id": "library",
+   "url": "https://sgraph.ai/en-gb/library/",
+   "text": "sources/text/sgraph_ai_en_gb_library_.txt",
+   "fetched": "2026-12-05T11:25:31.130Z"
+  },
+  {
+   "id": "vault-app",
+   "url": "https://dev.vault.sgraph.ai/en-gb/",
+   "text": "sources/text/dev_vault_sgraph_ai_en_gb_.txt",
+   "fetched": "2026-12-05T11:25:54.085Z"
+  },
+  {
+   "id": "tools",
+   "url": "https://tools.sgraph.ai/",
+   "text": "sources/text/tools_sgraph_ai_.txt",
+   "fetched": "2026-12-05T11:25:59.408Z"
+  },
+  {
+   "id": "dev",
+   "url": "https://sgraph.ai/en-gb/dev/",
+   "text": "sources/text/sgraph_ai_en_gb_dev_.txt",
+   "fetched": "2026-12-05T11:26:05.346Z"
+  },
+  {
+   "id": "stripe",
+   "url": "https://buy.stripe.com/fZu8wHdv23nN1Z85jn5os02",
+   "text": "sources/text/buy_stripe_com_fZu8wHdv23nN1Z85jn5os02.txt",
+   "fetched": "2026-12-05T11:26:11.890Z"
+  }
+ ],
+ "claims": [
+  {
+   "id": "buy-starter",
+   "group": "buy",
+   "claim": "Starter Pack: £5, a one-time credit pack, marked 'Available today'",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "Available today"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "Starter Pack"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "one-time credit pack"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Start for £5"
+    }
+   ]
+  },
+  {
+   "id": "buy-starter-includes",
+   "group": "buy",
+   "claim": "The Starter Pack covers transfer credits, vault create, push and pull, and the agent API send and receive endpoints",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "Credits for encrypted file transfers"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "Vault create, push, pull operations"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "Agent API calls (send/receive endpoints)"
+    }
+   ]
+  },
+  {
+   "id": "buy-starter-terms",
+   "group": "buy",
+   "claim": "At checkout the Starter Pack is 500 encrypted file transfers, credits valid for 3 months; £5.00 or $6.75",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://buy.stripe.com/fZu8wHdv23nN1Z85jn5os02",
+     "text": "sources/text/buy_stripe_com_fZu8wHdv23nN1Z85jn5os02.txt",
+     "fetched": "2026-12-05T11:26:11.890Z",
+     "quote": "500 encrypted file transfers."
+    },
+    {
+     "url": "https://buy.stripe.com/fZu8wHdv23nN1Z85jn5os02",
+     "text": "sources/text/buy_stripe_com_fZu8wHdv23nN1Z85jn5os02.txt",
+     "fetched": "2026-12-05T11:26:11.890Z",
+     "quote": "Credits valid for 3 months."
+    },
+    {
+     "url": "https://buy.stripe.com/fZu8wHdv23nN1Z85jn5os02",
+     "text": "sources/text/buy_stripe_com_fZu8wHdv23nN1Z85jn5os02.txt",
+     "fetched": "2026-12-05T11:26:11.890Z",
+     "quote": "£5.00"
+    },
+    {
+     "url": "https://buy.stripe.com/fZu8wHdv23nN1Z85jn5os02",
+     "text": "sources/text/buy_stripe_com_fZu8wHdv23nN1Z85jn5os02.txt",
+     "fetched": "2026-12-05T11:26:11.890Z",
+     "quote": "$6.75"
+    }
+   ]
+  },
+  {
+   "id": "buy-seller",
+   "group": "buy",
+   "claim": "The checkout names the seller as The Cyber Boardroom Ltd; the site footer says SGraph AI Ltd",
+   "state": "stated",
+   "sources": [
+    {
+     "url": "https://buy.stripe.com/fZu8wHdv23nN1Z85jn5os02",
+     "text": "sources/text/buy_stripe_com_fZu8wHdv23nN1Z85jn5os02.txt",
+     "fetched": "2026-12-05T11:26:11.890Z",
+     "quote": "Powered by SG/Send from The Cyber Boardroom Ltd."
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "© 2026 SGraph AI Ltd."
+    }
+   ]
+  },
+  {
+   "id": "buy-no-sub",
+   "group": "buy",
+   "claim": "No subscription; no account required for receiving; only the sender needs credits",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "No subscription. No account required for receiving."
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_faq.txt",
+     "fetched": "2026-12-05T11:26:53.128Z",
+     "quote": "Only the sender needs credits."
+    }
+   ]
+  },
+  {
+   "id": "buy-marketplace",
+   "group": "buy",
+   "claim": "AWS Marketplace AMIs (Playwright Service, SG/Send Server, Tools Suite): coming soon, register interest; pricing to be on the Marketplace listing",
+   "state": "coming soon",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "Coming soon"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "AWS Marketplace AMIs"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "Pricing on the Marketplace listing page"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "Register Interest"
+    }
+   ]
+  },
+  {
+   "id": "buy-enterprise",
+   "group": "buy",
+   "claim": "Enterprise / self-hosted: deploy in your own AWS account; 'your AWS compute costs only (open source)'; by contact",
+   "state": "stated",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "Enterprise / Self-hosted"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "Pricing: your AWS compute costs only (open source)"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "Talk to us about deployment"
+    }
+   ]
+  },
+  {
+   "id": "buy-beta",
+   "group": "buy",
+   "claim": "The app is in beta, entered with an access token; an Early Access Programme sign-up is offered",
+   "state": "beta",
+   "sources": [
+    {
+     "url": "https://dev.send.sgraph.ai/en-gb/",
+     "text": "sources/text/dev_send_sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:04.157Z",
+     "quote": "Beta Access"
+    },
+    {
+     "url": "https://dev.send.sgraph.ai/en-gb/",
+     "text": "sources/text/dev_send_sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:04.157Z",
+     "quote": "Enter your access token to start sending files."
+    },
+    {
+     "url": "https://dev.send.sgraph.ai/en-gb/",
+     "text": "sources/text/dev_send_sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:04.157Z",
+     "quote": "Join the Early Access Programme"
+    }
+   ]
+  },
+  {
+   "id": "t-encrypt",
+   "group": "transfers",
+   "claim": "Files are encrypted in the browser with AES-256-GCM before upload",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Files are encrypted in your browser using AES-256-GCM before they are uploaded."
+    }
+   ]
+  },
+  {
+   "id": "t-key",
+   "group": "transfers",
+   "claim": "The key is derived from a passphrase (PBKDF2 in the Web Crypto API) and never sent to the server",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/security/",
+     "text": "sources/text/sgraph_ai_en_gb_security_.txt",
+     "fetched": "2026-12-05T11:25:21.508Z",
+     "quote": "The AES-256-GCM key is derived from your passphrase using PBKDF2 inside"
+    }
+   ]
+  },
+  {
+   "id": "t-ciphertext",
+   "group": "transfers",
+   "claim": "The server stores only ciphertext: no file name, no content type",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/security/",
+     "text": "sources/text/sgraph_ai_en_gb_security_.txt",
+     "fetched": "2026-12-05T11:25:21.508Z",
+     "quote": "What reaches the server is an opaque blob of encrypted bytes. No file name."
+    }
+   ]
+  },
+  {
+   "id": "t-gcm",
+   "group": "transfers",
+   "claim": "GCM authentication: tampered ciphertext fails to decrypt with an explicit error",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/security/",
+     "text": "sources/text/sgraph_ai_en_gb_security_.txt",
+     "fetched": "2026-12-05T11:25:21.508Z",
+     "quote": "Tampering with the ciphertext causes decryption to fail with an explicit error"
+    }
+   ]
+  },
+  {
+   "id": "t-ttl",
+   "group": "transfers",
+   "claim": "Every transfer has an expiry you set; after it, the link stops working (the Send cell found no rule that deletes the stored ciphertext at expiry)",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/security/",
+     "text": "sources/text/sgraph_ai_en_gb_security_.txt",
+     "fetched": "2026-12-05T11:25:21.508Z",
+     "quote": "Every transfer has a configurable TTL. When it expires, access is revoked"
+    }
+   ]
+  },
+  {
+   "id": "t-ip",
+   "group": "transfers",
+   "claim": "IP addresses hashed with SHA-256 and a daily rotating salt",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/security/",
+     "text": "sources/text/sgraph_ai_en_gb_security_.txt",
+     "fetched": "2026-12-05T11:25:21.508Z",
+     "quote": "IP addresses are hashed with SHA-256 and a daily rotating salt before any storage."
+    }
+   ]
+  },
+  {
+   "id": "t-ways",
+   "group": "transfers",
+   "claim": "Three ways to send: web UI, CLI, HTTP API",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/how-it-works/",
+     "text": "sources/text/sgraph_ai_en_gb_how_it_works_.txt",
+     "fetched": "2026-12-05T11:25:13.992Z",
+     "quote": "Three ways: web UI, CLI, or HTTP API."
+    }
+   ]
+  },
+  {
+   "id": "t-api",
+   "group": "transfers",
+   "claim": "Agents POST encrypted bytes to /api/transfers/upload and receive a transfer ID",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/how-it-works/",
+     "text": "sources/text/sgraph_ai_en_gb_how_it_works_.txt",
+     "fetched": "2026-12-05T11:25:13.992Z",
+     "quote": "Agents POST encrypted bytes to /api/transfers/upload"
+    }
+   ]
+  },
+  {
+   "id": "t-one-file",
+   "group": "transfers",
+   "claim": "One file per transfer; single snapshot, no versioning",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/how-it-works/",
+     "text": "sources/text/sgraph_ai_en_gb_how_it_works_.txt",
+     "fetched": "2026-12-05T11:25:13.992Z",
+     "quote": "One file per transfer"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/how-it-works/",
+     "text": "sources/text/sgraph_ai_en_gb_how_it_works_.txt",
+     "fetched": "2026-12-05T11:25:13.992Z",
+     "quote": "None — single snapshot"
+    }
+   ]
+  },
+  {
+   "id": "t-receive",
+   "group": "transfers",
+   "claim": "Receiving needs only the token and passphrase; no account, no login",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_faq.txt",
+     "fetched": "2026-12-05T11:26:53.128Z",
+     "quote": "Yes. Receiving requires only the share token — no account, no login."
+    }
+   ]
+  },
+  {
+   "id": "t-testfiles",
+   "group": "transfers",
+   "claim": "The app offers test files and a test folder to try uploads",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://dev.send.sgraph.ai/en-gb/",
+     "text": "sources/text/dev_send_sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:04.157Z",
+     "quote": "Test Files"
+    },
+    {
+     "url": "https://dev.send.sgraph.ai/en-gb/",
+     "text": "sources/text/dev_send_sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:04.157Z",
+     "quote": "To test folder upload, drag any folder from your desktop into the upload zone."
+    }
+   ]
+  },
+  {
+   "id": "t-analytics",
+   "group": "transfers",
+   "claim": "No analytics, no tracking pixels, no third-party scripts on the page",
+   "state": "stated",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "We collect no analytics, no tracking pixels, and no third-party scripts run on this page."
+    }
+   ]
+  },
+  {
+   "id": "v-what",
+   "group": "vaults",
+   "claim": "A vault: an encrypted, version-controlled collection of files with its own key, history and access",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/vaults/",
+     "text": "sources/text/sgraph_ai_en_gb_vaults_.txt",
+     "fetched": "2026-12-05T11:25:17.726Z",
+     "quote": "A vault is an encrypted, version-controlled collection of files with its own key, commit history, and access controls."
+    }
+   ]
+  },
+  {
+   "id": "v-commit",
+   "group": "vaults",
+   "claim": "Every file operation is a commit; full history kept",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/vaults/",
+     "text": "sources/text/sgraph_ai_en_gb_vaults_.txt",
+     "fetched": "2026-12-05T11:25:17.726Z",
+     "quote": "Every file operation is a commit. The full history is preserved."
+    }
+   ]
+  },
+  {
+   "id": "v-access",
+   "group": "vaults",
+   "claim": "Three access modes: browser, CLI (sgit), API",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Three access modes: Online, CLI (sgit), API"
+    }
+   ]
+  },
+  {
+   "id": "v-views",
+   "group": "vaults",
+   "claim": "Browser views: folder view, gallery view, markdown rendering, all client-side",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Folder view, gallery view, markdown rendering — in-browser"
+    }
+   ]
+  },
+  {
+   "id": "v-keys",
+   "group": "vaults",
+   "claim": "Two key types: vault key (read-write) and share token (read-only snapshot)",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/vaults/",
+     "text": "sources/text/sgraph_ai_en_gb_vaults_.txt",
+     "fetched": "2026-12-05T11:25:17.726Z",
+     "quote": "Persistent read-write access."
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/vaults/",
+     "text": "sources/text/sgraph_ai_en_gb_vaults_.txt",
+     "fetched": "2026-12-05T11:25:17.726Z",
+     "quote": "Read-only snapshot of the vault at a point in time."
+    }
+   ]
+  },
+  {
+   "id": "v-scoped",
+   "group": "vaults",
+   "claim": "Scoped access: each vault has its own key; revoke by rotating the key",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/vaults/",
+     "text": "sources/text/sgraph_ai_en_gb_vaults_.txt",
+     "fetched": "2026-12-05T11:25:17.726Z",
+     "quote": "Revoke access by rotating the key."
+    }
+   ]
+  },
+  {
+   "id": "v-branches",
+   "group": "vaults",
+   "claim": "Unlimited files, folders, branches",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/how-it-works/",
+     "text": "sources/text/sgraph_ai_en_gb_how_it_works_.txt",
+     "fetched": "2026-12-05T11:25:13.992Z",
+     "quote": "Unlimited files, folders, branches"
+    }
+   ]
+  },
+  {
+   "id": "v-page",
+   "group": "vaults",
+   "claim": "_page.json gives richer structured layouts than markdown",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "_page.json renders richer structured layouts than markdown alone"
+    }
+   ]
+  },
+  {
+   "id": "v-open",
+   "group": "vaults",
+   "claim": "Vault app: paste a share token or full key, no account, opens in the browser",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://dev.vault.sgraph.ai/en-gb/",
+     "text": "sources/text/dev_vault_sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:54.085Z",
+     "quote": "Have a share token or full key?"
+    },
+    {
+     "url": "https://dev.vault.sgraph.ai/en-gb/",
+     "text": "sources/text/dev_vault_sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:54.085Z",
+     "quote": "No account needed · opens instantly"
+    }
+   ]
+  },
+  {
+   "id": "a-patterns",
+   "group": "agents",
+   "claim": "Three patterns: human to human, agent to human, agent to agent",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Human → Human"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Agent → Human"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Agent → Agent"
+    }
+   ]
+  },
+  {
+   "id": "a-a2a",
+   "group": "agents",
+   "claim": "Agent to agent: each agent its own vault key; no shared credentials; every action a signed commit",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Every action is a signed commit."
+    }
+   ]
+  },
+  {
+   "id": "a-identity",
+   "group": "agents",
+   "claim": "Cryptographic identity: every vault its own key pair; every commit signed",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Every vault has its own key pair. Every commit is signed."
+    }
+   ]
+  },
+  {
+   "id": "a-browser",
+   "group": "agents",
+   "claim": "Browser automation: declarative JSON; MITM proxy; secret injection (marked 'Available now')",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Declarative JSON — navigate, click, fill, screenshot"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Secret injection — agent gets capability, not credentials"
+    }
+   ]
+  },
+  {
+   "id": "a-sandbox",
+   "group": "agents",
+   "claim": "Code Execution Sandbox: coming soon",
+   "state": "coming soon",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Coming soon: Code Execution Sandbox"
+    }
+   ]
+  },
+  {
+   "id": "a-claude",
+   "group": "agents",
+   "claim": "A library guide: how to set up Claude with sgit",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/library/",
+     "text": "sources/text/sgraph_ai_en_gb_library_.txt",
+     "fetched": "2026-12-05T11:25:31.130Z",
+     "quote": "How to Set Up Claude with sgit"
+    }
+   ]
+  },
+  {
+   "id": "d-targets",
+   "group": "deploy",
+   "claim": "Seven deployment targets: Lambda, Fargate, EC2, Docker, GCP, CLI, self-hosted",
+   "state": "stated",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/pricing/",
+     "text": "sources/text/sgraph_ai_en_gb_pricing_.txt",
+     "fetched": "2026-12-05T11:25:34.943Z",
+     "quote": "Lambda → Fargate → EC2 → Docker → GCP → CLI → Self-hosted."
+    }
+   ]
+  },
+  {
+   "id": "d-arch",
+   "group": "deploy",
+   "claim": "Hosted architecture: two Lambda functions, S3, CloudFront",
+   "state": "stated",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/security/",
+     "text": "sources/text/sgraph_ai_en_gb_security_.txt",
+     "fetched": "2026-12-05T11:25:21.508Z",
+     "quote": "Two Lambda functions, S3 storage, CloudFront CDN."
+    }
+   ]
+  },
+  {
+   "id": "d-docker",
+   "group": "deploy",
+   "claim": "Container image published to Docker Hub",
+   "state": "stated",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/security/",
+     "text": "sources/text/sgraph_ai_en_gb_security_.txt",
+     "fetched": "2026-12-05T11:25:21.508Z",
+     "quote": "Container image published to Docker Hub."
+    }
+   ]
+  },
+  {
+   "id": "d-open",
+   "group": "deploy",
+   "claim": "Server code, CLI and deployment pipeline are public",
+   "state": "stated",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "The server code, the CLI, and the deployment pipeline are all public."
+    }
+   ]
+  },
+  {
+   "id": "d-disclosure",
+   "group": "deploy",
+   "claim": "Responsible disclosure to security@sgraph.ai, acknowledged within 48 hours; no bug bounty yet",
+   "state": "stated",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/security/",
+     "text": "sources/text/sgraph_ai_en_gb_security_.txt",
+     "fetched": "2026-12-05T11:25:21.508Z",
+     "quote": "We will acknowledge your report within 48 hours"
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "group": "tools",
+   "claim": "tools.sgraph.ai: free client-side tools (Chat, OpenRouter, Agentic Loop, SSH Key Generator)",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://tools.sgraph.ai/",
+     "text": "sources/text/tools_sgraph_ai_.txt",
+     "fetched": "2026-12-05T11:25:59.408Z",
+     "quote": "Free browser-based tools that run entirely on your device."
+    },
+    {
+     "url": "https://tools.sgraph.ai/",
+     "text": "sources/text/tools_sgraph_ai_.txt",
+     "fetched": "2026-12-05T11:25:59.408Z",
+     "quote": "SSH Key Generator"
+    }
+   ]
+  },
+  {
+   "id": "tools-home",
+   "group": "tools",
+   "claim": "Infographic Generator, LLM Chat, Page Layout Renderer, listed on the home page",
+   "state": "available",
+   "sources": [
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Infographic Generator"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "LLM Chat"
+    },
+    {
+     "url": "https://sgraph.ai/en-gb/",
+     "text": "sources/text/sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:10.079Z",
+     "quote": "Page Layout Renderer"
+    }
+   ]
+  },
+  {
+   "id": "ver",
+   "group": "versions",
+   "claim": "Versions seen: dev app SGraph v0.33.50 (UI v0.3.2); production app v0.28.0 (UI v0.3.2); sgit-ai 0.27.0 used here",
+   "state": "stated",
+   "sources": [
+    {
+     "url": "https://dev.send.sgraph.ai/en-gb/",
+     "text": "sources/text/dev_send_sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:04.157Z",
+     "quote": "v0.33.50"
+    },
+    {
+     "url": "https://send.sgraph.ai/en-gb/",
+     "text": "sources/text/send_sgraph_ai_en_gb_.txt",
+     "fetched": "2026-12-05T11:25:40.381Z",
+     "quote": "v0.28.0"
+    }
+   ]
+  }
+ ],
+ "unknown": [
+  "How many credits one transfer, vault push or API call uses (the pricing page lists what credits cover, not the rate; the checkout says 500 transfers).",
+  "Credit prices beyond the Starter Pack: no other pack is offered on a live page.",
+  "AWS Marketplace prices and dates: 'coming soon', pricing to be on the listing.",
+  "Enterprise terms and support levels: by contact only.",
+  "Terms of service and privacy policy pages: the footer links are email addresses (legal@, privacy@), no page found.",
+  "Limits: maximum file size, storage per vault, default and maximum TTL: not stated on a live page.",
+  "Which company sells: the checkout and the site footer name different companies (both quoted in claim buy-seller, kept in this internal capture); the pack names none until Dinis chooses (counsel condition 1).",
+  "Customers and usage figures: none stated on a live page (the use cases are described, not attributed).",
+  "Uptime, SLA, data region: not stated."
+ ]
+}

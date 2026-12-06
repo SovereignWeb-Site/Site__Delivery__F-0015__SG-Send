@@ -1,0 +1,134 @@
+
+## Agent A creates a vault  (11:30:35Z)
+Initialising vault 'agent-a'...
+  Vault ID:  [REDACTED]
+  Directory: agent-a/
+  Pushing to remote...
+  Pushed 0 commit(s), 0 object(s) uploaded.
+
+Vault ready.
+  Vault key: [REDACTED]
+  (Save your vault key — it is the only way to access your vault elsewhere.)
+  Read key:  [REDACTED]  (share for read-only access)
+
+Next steps:
+  cd agent-a
+  sgit status          — check vault state
+
+## Agent A writes a brief and three test files, commits and pushes  (11:30:38Z)
+
+Committed 3 file(s) to branch-clone-8707082.
+  Commit: obj-cas-imm-16af0d2e6532
+
+Next:
+  sgit push             — upload this commit to the server
+  sgit diff             — review what changed
+  sgit status           — check vault state
+
+Pushing from https://dev.send.sgraph.ai
+  ▸ First push — uploading vault structure
+  ▸ Computing delta
+  ▸ Uploading objects (1 object(s))
+  ▸ Updating remote ref
+
+Push complete. Named branch updated.
+  Pushed 1 commit(s), 3 object(s) uploaded.
+  commit obj-cas-imm-16af0d2e6532
+
+Next:
+  sgit status           — confirm vault state
+
+## Agent B clones the vault with the key it was handed (read from a file on stdin, not argv)  (11:30:41Z)
+Cloning into 'agent-b'...
+  ▸ Deriving vault keys
+  ▸ Downloading vault index
+  ▸ Downloading branch metadata
+  ▸ Listed vault store (7 objects, 7 to fetch)
+  ▸ Downloading objects [░░░░░░░░░░░░░░░░░░░░] 0/7  ▸ Downloading objects [████████████████████] 7/7
+  ▸ Bulk fetch done (7/7 objects in 0.6s)
+  ▸ Walking commits: 1                                                           ▸ Walking commits: 2                                                           ▸ Walking commits: 2 commits                                                 
+  ▸ Walking trees: fetching 2 tree(s)                                            ▸ Walking trees: obj-cas-imm-b8a33b4b7ab1                                      ▸ Walking trees: obj-cas-imm-8de4e8a0017d                                      ▸ Walking trees: 2 trees                                                     
+  ▸ Blobs already local (3)
+  ▸ Creating clone branch
+  ▸ Clone branch will be registered on first push
+  ▸ Extracting working copy
+  ▸ Setting up local config
+  ⏱ commits 0.0s  trees 0.0s  blobs 0.0s  checkout 0.0s  (2 commits, 3 blobs)
+
+Cloned into agent-b/
+  Vault ID:  [REDACTED]
+  Transport: api (live SG/API)
+  Branch:    branch-clone-bcfeb117e6d1ae8c
+  HEAD:      obj-cas-imm-16af0d2e6532
+  Read key:  [REDACTED]  (share for read-only access)
+
+Next:
+  cd agent-b
+  ls                   — view files
+  sgit status          — check vault state
+  sgit history log     — view commit history
+  sgit push            — push to SGit-AI
+brief.md
+note.txt
+test-image.png
+--- brief.md:
+# Test brief (F-0015 demo, test material only)
+
+Agent B: read the three test files below, count their words, and write a short report to `report.md`. Nothing here is real data.
+
+## Agent B does the work and pushes its report  (11:30:43Z)
+
+Committed 1 file(s) to branch-clone-bcfeb11.
+  Commit: obj-cas-imm-f51134cc6877
+
+Next:
+  sgit push             — upload this commit to the server
+  sgit diff             — review what changed
+  sgit status           — check vault state
+
+Pushing from https://dev.send.sgraph.ai
+  ▸ Registering clone branch on remote
+  ▸ Uploading branch registration (2 objects)
+  ▸ Pulling remote changes first
+  ▸ Computing delta
+  ▸ Blobs: 1/1 to upload
+  ▸ Uploading objects (3 object(s))
+  ▸ Updating remote ref
+
+Push complete. Named branch updated.
+  Pushed 1 commit(s), 1 object(s) uploaded.
+  commit obj-cas-imm-f51134cc6877
+
+Next:
+  sgit status           — confirm vault state
+
+## Agent A pulls and reads the report  (11:30:47Z)
+Pulling from https://dev.send.sgraph.ai
+  ▸ Deriving vault keys
+  ▸ Loading branch info
+  ▸ Fetching remote ref
+  ▸ Fetching missing objects from server
+  ▸ Analysing commit graph: 0 commits                                            ▸ Analysing commit graph: 1 commit · fetching trees...                         ▸ Analysing commit graph: 1 commit · 1 trees · collecting blobs...             ▸ Commit graph analysed: 1 new commit · 1 trees · 1 blobs                    
+  ↳ f51134cc6877  "report from agent B"
+  ▸ Downloading objects [░░░░░░░░░░░░░░░░░░░░] 0/1  ▸ Downloading objects [████████████████████] 1/1
+  ▸ Fast-forward merge
+
+  + report.md
+Merged: 1 added, 0 modified, 0 deleted
+
+Next:
+  sgit push             — push your own commits to the server
+  sgit status           — check vault state
+# Report from agent B (test material)
+
+| file | words |
+|---|---|
+| brief.md | 31 |
+| note.txt | 9 |
+
+test-image.png: 480x270 pixels
+
+## The history, as agent A sees it  (11:30:49Z)
+  f51134cc6877 (HEAD)  report from agent B  +1  [blobs:+1]
+  16af0d2e6532  brief for agent B (test material)  +3  [blobs:+3]
+  45a78a238fda  init

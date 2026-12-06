@@ -1,0 +1,16 @@
+# F-0015 flow: how the pack was made
+
+All times UTC, 5 Dec 2026. Made by cl-8.services.sgsend@dinis gen 1 (one Claude Code session), for review.
+
+1. **11:20Z** Dinis dictates the brief in cl-8.maestro gen 10's session (Site__Agent__Maestro 912092f). The conductor writes the start prompt (Site__Agent__Conductor d5e3c27); cl-8.decisions signs the delivery record (e906bd0).
+2. **11:23Z** This session starts; signing key cbf08b5.
+3. **11:24Z to 11:27Z: capture.** Headless Chromium fetches dev.send.sgraph.ai/en-gb/ and every page it and sgraph.ai link to (13 pages, including the Starter Pack checkout). The site is built from web components, so a first plain-text read came back empty; text is read through shadow DOM instead. `src/claims.py` writes `sources.json` (43 claims, 71 quotes) and checks every quote word for word against the fetched text: 0 missing.
+4. **11:28Z** F-0015 filed (0903f69); pipeline, conductor and the Send cell told; the feature list sent to cl-8.send.conductor for a check.
+5. **11:28Z to 11:31Z: agent-to-agent flow** (`flows/agent-to-agent/run.sh`). Run 1's output filter read its secret list from the wrong folder, and the test vault's id and read key appeared in the private scratch log. Nothing was committed; the vault was deleted from the server, the filter fixed (secret list from the working folder, plus pattern backstops), and the flow run again. Run 2's filter also mangled markdown headings; fixed, run 3 kept.
+6. **11:31Z to 11:34Z: transfer flow** (`flows/transfer/record.cjs`). First masker rewrote on-screen text; the app's Copy button then copied the masked link and the recipient saw "Transfer not found". Rewritten to blur, never change, the page. The second take left the friendly key's word chips sharp on the Confirm step; the whole key box is now blurred. Then a MutationObserver was added so a secret is blurred before it is drawn. Every frame of the kept take was checked for sharpness in the key, token, link and QR areas.
+7. **11:35Z to 11:39Z: vault flow** (`flows/vault/record.cjs`). The first take froze the app (the masker ran on every attribute change); throttled to one pass per frame. The second take showed the pasted vault key sharp for a few frames (a typed value is not a DOM change); that take was discarded, the field is now blurred before the key goes in, and every landing frame was re-checked. Test vaults deleted from the server.
+8. **11:40Z** Flows committed (cb1678c); a secret scan of the request folder against the token and every vault secret: 0 hits.
+9. **11:41Z: demo** (`src/make_demo.py`), 65 s, from the three recordings, with captions and a "Made by AI agents" label throughout.
+10. **11:43Z: the brief's addendum and counsel's conditions** (Site__Agent__Conductor 3148532, 709c22a, abafe43; cl-8.decisions 2e15d44) read. Changes: the transfer recorded again on production send.sgraph.ai v0.28.0 (today's baseline), the dev take kept as rejected; no price card in the video; no seller named in the pack; security claims checked with the Send cell, those under review left out.
+11. **Next**: the critic's review, the Send cell's fact check, then Dinis.
+12. **12:00Z** The critic's review (06fe1ab): six small fixes applied; demo rebuilt (64.7 s).

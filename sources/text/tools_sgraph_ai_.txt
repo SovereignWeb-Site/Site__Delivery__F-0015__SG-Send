@@ -1,0 +1,48 @@
+URL: https://tools.sgraph.ai/
+TITLE: tools.sgraph.ai — Browser-Based Privacy Tools
+STATUS: 200
+FETCHED: 2026-12-05T11:25:59.408Z
+
+
+
+      SG/Send
+
+    How it WorksVaultsSecurityLibraryToolsPricing
+
+        Open with token →
+
+        tools.sgraph.ai
+
+            Free browser-based tools that run entirely on your device.
+            No uploads. No servers. No tracking. Your data never leaves your browser.
+
+        100% Client-Side
+
+            All
+            End User
+            Developer
+
+                    SG/
+
+                Free browser-based tools that run entirely on your device. No uploads, no servers, no tracking.
+
+                    Tools
+
+                    Chat
+OpenRouter
+Agentic Loop
+SSH Key Generator
+All Tools
+
+                    SGraph
+
+                    sgraph.ai
+send.sgraph.ai
+GitHub
+
+            © 2026 SGraph AI. All rights reserved.
+
+            Got a question? Email the Sherpa
+
+    v0.1.0  ·  UI v0.1.53  ·  2026-04-24T16:30:46Z
+

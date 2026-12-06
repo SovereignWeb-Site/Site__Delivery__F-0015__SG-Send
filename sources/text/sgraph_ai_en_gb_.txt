@@ -1,0 +1,354 @@
+URL: https://sgraph.ai/en-gb/
+TITLE: SG/Send — Version-controlled, client-encrypted vaults. For humans and agents.
+STATUS: 200
+FETCHED: 2026-12-05T11:25:10.079Z
+
+
+
+      SG/Send
+
+    How it WorksVaultsSecurityLibraryToolsPricing
+
+        Open with token →
+
+  🇬🇧 EN-GB 
+
+      Version-controlled,
+
+      client-encrypted vaults.
+
+      For humans and agents.
+
+      Every commit, every share, every agent: encrypted client-side (browser, code, or CLI).
+      The server is blind.
+
+        Send a file →
+
+        Open a Vault →
+
+      🔑 Have a share token?
+
+        Open →
+
+      No account needed · opens instantly
+
+      Three ways vaults are used
+
+      The same encrypted vault. Three interaction patterns. One token to share.
+
+          👤
+          → vault →
+          👤
+
+        Human → Human
+
+          Send encrypted files to colleagues, clients, or researchers.
+          The recipient opens with a share token — no account required.
+
+          Sender: vault key
+          ·
+          Recipient: share token
+
+          🤖
+          → vault →
+          👤
+
+        Agent → Human
+
+          An AI agent writes findings, reports, or briefings to a vault.
+          A human opens it with a token — complete audit trail preserved.
+
+          Agent: API + vault key
+          ·
+          Human: share token
+
+          🤖
+          → vault →
+          🤖
+
+        Agent → Agent
+
+          Agent A researches and writes to a vault. Agent B reads, analyses,
+          and writes back. No shared credentials. Every action is a signed commit.
+
+          Each agent: own vault key
+          ·
+          No credential sharing
+
+    Runs anywhere
+
+      λ Lambda
+      ·
+      Fargate
+      ·
+      Docker
+      ·
+      GCP
+      ·
+      EC2 / AMI
+      ·
+      CLI
+      ·
+      Self-hosted
+
+    Seven deployment targets · one codebase · same encryption everywhere
+
+      The missing primitives for agentic development
+
+        The infrastructure layer that sits underneath any agentic framework —
+        the capabilities agents need that nobody has packaged cleanly.
+
+        Available now
+        🌐
+
+        Browser Automation
+
+          Declarative JSON instructions. The agent describes intent; the service executes.
+          Paired with a MITM proxy for 100% traffic observability and secret injection.
+
+          Declarative JSON — navigate, click, fill, screenshot
+
+          MITM proxy — full traffic capture, domain restrictions
+
+          Secret injection — agent gets capability, not credentials
+
+          AWS Marketplace AMI: Playwright Service
+
+        Available now
+        🔐
+
+        Encrypted Virtual File System
+
+          SG/Send vaults via SGit. Scoped access, version control, zero-knowledge encryption.
+          Multi-agent collaboration without credential sharing.
+
+          Each vault has its own key — not your GitHub credentials
+
+          Every file operation is a commit — full audit trail
+
+          Folder view, gallery view, markdown rendering — in-browser
+
+          Three access modes: Online, CLI (sgit), API
+
+        Available now
+        🔑
+
+        Cryptographic Identity
+
+          Every vault has its own key pair. Every commit is signed.
+          Agents and humans have verifiable identities — trust without a central authority.
+
+          Per-vault key — not your GitHub credentials
+
+          Commit signing — every action is attributable
+
+          Scoped access — agents get a key, not your account
+
+          Share tokens — read-only, point-in-time snapshots
+
+      Coming soon: Code Execution Sandbox — isolated container per execution, code loaded from vault at runtime, output captured back to vault.
+
+      Seven deployment targets, one codebase, same encryption everywhere.
+      Lambda → Fargate → EC2 → Docker → GCP → CLI → Self-hosted.
+
+      What people build with SG/Send
+
+        From security research to healthcare workflows to multi-agent pipelines —
+        client-encrypted vaults are the common thread.
+
+        Security Research
+        Share vulnerability research without exposure
+
+          Security teams create encrypted vaults containing OWASP findings, CVE analysis,
+          and remediation guides. Each vault is a versioned, client-encrypted package.
+          The recipient gets a share token — no login, no account, no plaintext on any server.
+
+          Vault encrypted before it leaves the researcher's browser
+
+          Share token gives read-only access to a point-in-time snapshot
+
+          Full version history — every revision auditable
+
+        Multi-Agent Workflows
+        Agents collaborate via encrypted vaults
+
+          Two agents, one vault. Agent A researches and writes findings to the vault.
+          Agent B reads, analyses, and writes back a report — all without sharing credentials
+          or touching a shared file system. The vault is the communication channel.
+
+          Each agent gets a vault key scoped to one vault only
+
+          Push/pull model handles concurrent writes cleanly
+
+          Full commit history — every agent action auditable
+
+        Healthcare
+        Clinical results delivered as a structured patient experience
+
+          MRI scans, consultation notes, and treatment plans assembled into a vault
+          with a custom _page.json layout — tabbed sections, plain-language summaries,
+          and a full audit trail. Shared via token. No login. Data never leaves your VPC.
+
+          _page.json renders richer structured layouts than markdown alone
+
+          Images, video, and analysis all in one encrypted vault
+
+          Deploy inside your own AWS account — no third-party server sees plaintext
+
+        Healthcare
+        Images, video, and AI analysis — all in one vault
+
+          MRI scan images, a consultation video recording, and an AI-generated markdown analysis
+          all live in the same vault. Open them side by side — gallery on the left, video and
+          analysis on the right. Everything encrypted, nothing on a third-party server.
+
+          Gallery view renders scan images directly from ciphertext
+
+          Video plays in-browser — no upload to a video platform
+
+          AI analysis in markdown alongside the source material
+
+        Browser Automation
+        Every automation output in one place — view them side by side
+
+          A Claude session runs an end-to-end infographic pipeline: reads a brief from the vault,
+          drives the browser, generates PDFs and slide decks, then pushes everything back.
+          Open any two outputs side by side directly in the vault browser — no download needed.
+
+          Multiple files open simultaneously — compare outputs without leaving the browser
+
+          All pipeline outputs committed to the vault — fully versioned and auditable
+
+          Share the vault with a token — downstream agents or humans see the same files
+
+      AI tools that run in your browser
+
+        All tools at tools.sgraph.ai
+        run client-side. No data leaves your browser unless you choose to save to a vault.
+
+        📊
+
+        Infographic Generator
+
+          Turn text or data into a structured infographic. Runs in-browser.
+          Save output to a vault or export as image.
+
+        Try it →
+
+        💬
+
+        LLM Chat
+
+          Chat with OpenRouter-connected models or local Ollama instances.
+          Connect to a vault to give the model context from your files.
+
+        Try it →
+
+        📄
+
+        Page Layout Renderer
+
+          Render structured content as clean page layouts — reports, briefings,
+          presentations. Client-side only. Output to vault.
+
+        Try it →
+
+      Our privacy model in six sentences
+
+      How SG/Send handles your data
+
+        Files are encrypted in your browser using AES-256-GCM before they are uploaded.
+           The encryption key is derived from a passphrase you choose and never transmitted to our servers.
+
+        Our server stores only ciphertext — we cannot read your files, and we cannot
+           give them to anyone else because we do not have the keys.
+
+        IP addresses are hashed with a daily salt before storage; we cannot reverse the hash
+           to identify you. No file names are stored on the server.
+
+        Transfers have a configurable TTL; after expiry, access to the ciphertext is revoked.
+           We collect no analytics, no tracking pixels, and no third-party scripts run on this page.
+
+        The server-side code is open source. You can audit exactly what runs on our infrastructure,
+           or deploy your own instance on your own AWS account using our published AMI.
+
+        If you have questions about data handling, email
+           privacy@sgraph.ai.
+
+      Start for £5
+
+        One Starter Pack. Enough credits to send files, create vaults, and run your first
+        agentic workflow. No subscription. No account required for receiving.
+
+        Buy Starter Pack — £5 →
+
+        See all pricing options, including AWS Marketplace →
+
+      Open source, open architecture
+
+        The server code, the CLI, and the deployment pipeline are all public.
+        Inspect what runs, deploy your own instance, or contribute.
+
+        🐙
+
+        SG/Send Server
+
+        FastAPI server, Memory-FS storage, Lambda + Docker + EC2 targets.
+
+        View on GitHub →
+
+        ⌨️
+
+        SGit CLI
+
+        Command-line vault operations: init, commit, push, pull, share.
+
+        View on GitHub →
+
+        🎭
+
+        Playwright Service
+
+        Declarative browser automation API. MITM proxy included. AWS Marketplace ready.
+
+        View on GitHub →
+
+          SG/Send
+
+        Version-controlled, client-encrypted vaults.
+For humans and agents.
+
+        Product
+
+          How it Works
+
+          Vaults
+
+          Security
+
+          Pricing
+
+          Tools
+
+        Developers
+
+          Vaults & SGit
+
+          SGit CLI
+
+          Open App
+
+          Source Code
+
+        Legal
+
+          Privacy
+
+          Terms
+
+          Security
+
+      © 2026 SGraph AI Ltd. Released under CC BY 4.0 where applicable.
+
+      Open SG/Send →
+

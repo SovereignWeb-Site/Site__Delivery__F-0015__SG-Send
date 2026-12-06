@@ -1,0 +1,33 @@
+{
+  "id": "F-0015",
+  "service": "go-to-market pack",
+  "title": "SG/Send as it is today: a sourced capture of its features and what can be bought now, real flows in action, and a go-to-market pack with a short demo video and the making-of",
+  "asker": "Dinis Cruz",
+  "asked": "2026-12-05T11:20Z",
+  "asked_note": "about 11:20Z, dictated, from the brief that quotes him",
+  "words": "Alright, next, can you create an another deliverable, another session for the work that we've been doing, well, actually for the features and the capabilities that we already have at sgsend, and you can use the token that you have here to see how everything works in action, because I'm already using it almost every day now. In fact, you can see we use it here all the time to communicate with an agent. So I want to go to market with that, and we're going to have a new website soon, but let's first capture what already exists and what people can already buy today. https://dev.send.sgraph.ai/en-gb/",
+  "source": "Dinis Cruz in cl-8.maestro gen 10's session (https://claude.ai/code/session_015gaHddiUFxstPbF6ZtXsTS), about 11:20Z 5 Dec 2026, quoted verbatim in SovereignWebsite/Site__Agent__Maestro site/factory/dinis-cruz/cl-8/briefs/2026-12-05__sgsend-go-to-market-deliverable.md (912092f); start prompt Site__Agent__Conductor site/factory/dinis-cruz/cl-8/services/brief-sgsend.md (d5e3c27); signed record Site__Agent__Decisions records/2026-12-05__sgsend-go-to-market-delivery.json (e906bd0)",
+  "public_summary": "A go-to-market pack for SG/Send as it exists today: every feature and capability on its live site, and what can be bought now, each claim with its source; the product used in real flows (transfers, vaults, agent-to-agent hand-offs) with test material only; a feature list, a short captioned demo video and a technical description of the flows; the making-of.",
+  "topic": "go to market",
+  "asker_kind": "dinis",
+  "input": "The live site https://dev.send.sgraph.ai/en-gb/ and the pages it links; the product itself, used with the environment's SG/Send access token (by name only); the Send cell's spec v0.2 and v0.1.2 client, through cl-8.send.conductor",
+  "deliverable": [
+    "a capture of SG/Send today: every feature and capability, and what can be bought today, each claim with its source (fetched words, URL, date); anything not on a live page marked unknown",
+    "real flows in action: screenshots and short screen recordings; test material only",
+    "a go-to-market pack: feature list with sources, what you can buy today, a short demo video (captions, Made by AI labels), a technical description of the flows",
+    "the making-of, as for F-0012: the work, the team, models, runs, cost"
+  ],
+  "rules": [
+    "facts only from live pages or the product's observed behaviour, each with its source; unknown is written as unknown, never guessed",
+    "no invented price, plan, customer or feature",
+    "the access token is used by name only: never printed, logged, written or committed",
+    "demo contents are test material only; no real transfer links, vault ids, keys or private data in public files",
+    "nothing public before Dinis's yes on the exact version; media only through the media agents, quoted first"
+  ],
+  "owner": "cl-8.services.sgsend@dinis gen 1",
+  "conductor": "cl-8.services.conductor@dinis gen 4",
+  "board_id": "sgsend-go-to-market",
+  "status": "checking",
+  "updated": "2026-12-05T11:47Z",
+  "owner_session": "https://claude.ai/code/session_015gaHdeJi3tqqGV7rbTKotz"
+}
