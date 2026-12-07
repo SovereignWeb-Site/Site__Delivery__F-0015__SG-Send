@@ -147,7 +147,7 @@ else {
   // quoted words or a block quote in those sections means a person's words may be on the page (the editor, 18:44Z)
   if (!/data-public-words="1"/.test(html) && !/\bdata-preview="1"/.test(html)) {
     const reviewed = new Set((((dj.quotes_reviewed || {}).files) || []));
-    const parts = { asked: /<section id="asked"[\s\S]*?<\/section>/, checks: /<section id="checks"[\s\S]*?<\/section>/, how: /<section id="how"[\s\S]*?<\/section>/ };
+    const parts = { time: /<section id="time"[\s\S]*?<\/section>/, made: /<section id="made"[\s\S]*?<\/section>/, team: /<section id="team"[\s\S]*?<\/section>/, cost: /<section id="cost"[\s\S]*?<\/section>/, posted: /<section id="posted"[\s\S]*?<\/section>/, asked: /<section id="asked"[\s\S]*?<\/section>/, checks: /<section id="checks"[\s\S]*?<\/section>/, how: /<section id="how"[\s\S]*?<\/section>/ };
     for (const [k, re] of Object.entries(parts)) {
       let body = ((html.match(re) || [''])[0]).replace(/<table[\s\S]*?<\/table>/g, '').replace(/<code>[\s\S]*?<\/code>/g, '');
       if (k === 'how' && reviewed.has('making-of.md')) body = body.split('<h3>The story</h3>')[0];

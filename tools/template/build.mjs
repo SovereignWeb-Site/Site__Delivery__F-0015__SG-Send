@@ -170,6 +170,8 @@ function guard(md, file) {
   }
   return out.join('\n\n');
 }
+// timeline and history text may carry a person's words: withhold the quotation itself, not only its marks
+const guardWords = t => (publicWords || PREVIEW || !quoted(t)) ? t : t.replace(QUOTED, q => q.replace(/^["\u201c]|["\u201d]$/g, '').trim().split(/\s+/).length >= 3 ? '(words kept with the delivery)' : q);
 const guardText = t => (publicWords || PREVIEW || !quoted(t)) ? t : t.replace(QUOTED, q => q.replace(/^["“]|["”]$/g, '').trim().split(/\s+/).length >= 3 ? q.replace(/["“”]/g, '') : q);
 function long(md) {
   if (!md) return '';
@@ -236,8 +238,8 @@ const briefAt = timeline && timeline.brief && timeline.brief.at;
 const took = briefAt && signoff ? span(briefAt, signoff.signed_at) : null;
 const lastAt = timeline && (timeline.steps || []).length ? timeline.steps[timeline.steps.length - 1].at : null;
 const sofar = !signoff && briefAt && lastAt ? span(briefAt, lastAt) : null;
-const hist = (st.history || []).map(h => `<li><time datetime="${esc(h.at || '')}">${fmtShort(h.at)}</time><strong>${esc(h.state)}</strong>${h.note ? `: ${inline(h.note)}` : ''}</li>`).join('');
-const steps = timeline && (timeline.steps || []).length ? `<details><summary>Every step from brief to ${signoff ? 'sign-off' : 'today'}</summary><ol class="timeline">${[{ ...timeline.brief, kind: 'person' }, ...timeline.steps].map(x => `<li class="k-${esc(x.kind || 'agent')}"><time datetime="${esc(x.at)}">${fmtShort(x.at)}</time>${inline(x.what || '')}${x.source ? ` <span class="meta">(${inline(x.source)})</span>` : ''}</li>`).join('')}</ol></details>` : '';
+const hist = (st.history || []).map(h => `<li><time datetime="${esc(h.at || '')}">${fmtShort(h.at)}</time><strong>${esc(h.state)}</strong>${h.note ? `: ${inline(guardWords(h.note))}` : ''}</li>`).join('');
+const steps = timeline && (timeline.steps || []).length ? `<details><summary>Every step from brief to ${signoff ? 'sign-off' : 'today'}</summary><ol class="timeline">${[{ ...timeline.brief, kind: 'person' }, ...timeline.steps].map(x => `<li class="k-${esc(x.kind || 'agent')}"><time datetime="${esc(x.at)}">${fmtShort(x.at)}</time>${inline(guardWords(x.what || ''))}${x.source ? ` <span class="meta">(${inline(guardWords(x.source))})</span>` : ''}</li>`).join('')}</ol></details>` : '';
 section('time', 'How long it took', `<p class="time-line">${briefAt ? `Asked ${fmt(briefAt)}. ` : ''}${signoff ? `Signed off ${fmt(signoff.signed_at)}.${took ? ` <strong>${took.replace(' h ', ' hours ').replace(' min', ' minutes')} from brief to sign-off.</strong>` : ''}` : '<span class="wait">Not signed off yet.</span>'}</p>
 ${hist ? `<ol class="timeline states">${hist}</ol>` : ''}
 ${steps}
