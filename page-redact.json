@@ -1,0 +1,6 @@
+[
+ {"file": "scope.md", "match": "£|Starter Pack|Cyber Boardroom|SGraph AI Ltd|seller|terms|privacy", "note": "(withheld from the public page until Dinis has heard it)"},
+ {"file": "checks.md", "match": "£|Starter Pack|Cyber Boardroom|SGraph AI Ltd|seller|Seller|terms|privacy|Price", "note": "(withheld from the public page until Dinis has heard it)"},
+ {"file": "flow.md", "match": "£|Starter Pack|checkout|Cyber Boardroom|SGraph AI Ltd", "note": "(withheld from the public page until Dinis has heard it)"},
+ {"file": "replicate.md", "match": "£|Starter Pack|Cyber Boardroom|SGraph AI Ltd", "note": "(withheld from the public page until Dinis has heard it)"}
+]
