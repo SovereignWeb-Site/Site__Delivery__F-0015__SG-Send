@@ -219,7 +219,7 @@ if (aiWhat.length) made += `\n<p class="ai">Made with AI: ${aiWhat.map(esc).join
 section('made', 'What we made', made);
 
 // 2. What was asked
-const reqRows = [['Asked by', req.asker], ['When', req.asked], ['Service', req.service], ['Input', req.input], ['Source', req.source]].filter(r => r[1]);
+const reqRows = [['Asked by', req.asker], ['When', req.asked], ['Service', req.service], ['Input', d.input_summary || req.input], ['Source', req.source]].filter(r => r[1]);
 const quote = (label) => `<blockquote class="words"><p>${inline(String(req.words).replace(/^"|"$/g, ''))}</p></blockquote><p class="meta">${label}</p>`;
 let ask = '';
 if (publicWords && req.words) ask = quote(`In ${esc(req.asker || 'the asker')}'s words, ${esc(req.asked || '')}.`);
