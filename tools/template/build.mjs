@@ -129,9 +129,13 @@ const copy = (rel, to = path.join('files', rel)) => {
 fs.copyFileSync(path.join(HERE, 'assets', 'delivery.css'), path.join(OUT, 'delivery.css'));
 
 // ---- share card (SVG, made here, no external fonts)
-const words = s => { const w = String(s).split(/\s+/); const ls = ['']; for (const x of w) { if ((ls[ls.length - 1] + ' ' + x).trim().length > 34 && ls.length < 3) ls.push(x); else ls[ls.length - 1] = (ls[ls.length - 1] + ' ' + x).trim(); } return ls; };
-const cardLines = words(title);
-const cardSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#07060c"/><rect width="1200" height="10" fill="${accent || '#d81ebf'}"/><text x="80" y="120" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#7fb2e0">${esc(id)} · a Factory delivery · beta</text>${cardLines.map((l, k) => `<text x="80" y="${240 + k * 84}" font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="72" fill="#f1eff8">${esc(l)}</text>`).join('')}<text x="80" y="560" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="${signoff ? '#5ff0c4' : '#ffbf47'}">${signoff ? 'Signed off' : 'Awaiting sign-off'}</text></svg>\n`;
+// wrap the title to the card: at 72 px bold about 24 characters fit in the 1040 px from x=80; a longer title
+// steps down to 58 px (about 30 characters a line), at most 4 lines
+const wrap = (t, n) => { const ls = ['']; for (const x of String(t).split(/\s+/)) { if ((ls[ls.length - 1] + ' ' + x).trim().length > n) ls.push(x); else ls[ls.length - 1] = (ls[ls.length - 1] + ' ' + x).trim(); } return ls; };
+let cardLines = wrap(title, 24), cardFs = 72;
+if (cardLines.length > 3) { cardLines = wrap(title, 30); cardFs = 58; }
+if (cardLines.length > 4) { cardLines = cardLines.slice(0, 4); cardLines[3] = cardLines[3].replace(/\s*\S*$/, '') + '…'; }
+const cardSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#07060c"/><rect width="1200" height="10" fill="${accent || '#d81ebf'}"/><text x="80" y="120" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#7fb2e0">${esc(id)} · a Factory delivery · beta</text>${cardLines.map((l, k) => `<text x="80" y="${(cardFs === 72 ? 240 : 220) + k * Math.round(cardFs * 1.17)}" font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="${cardFs}" fill="#f1eff8">${esc(l)}</text>`).join('')}<text x="80" y="560" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="${signoff ? '#5ff0c4' : '#ffbf47'}">${signoff ? 'Signed off' : 'Awaiting sign-off'}</text></svg>\n`;
 fs.writeFileSync(path.join(OUT, 'card.svg'), cardSvg);
 let card = d.card && (showMedia || !/^(result|outputs)\//.test(d.card)) ? copy(d.card) : null;
 if (!card) {
@@ -149,11 +153,24 @@ const cardAlt = (card !== 'card.png' && card !== 'card.svg' && d.card_alt) || `$
 
 const REVIEWED = new Set(((d.quotes_reviewed || {}).files) || []);
 const QUOTED = /(\u201c[^\u201d]*\u201d|"[^"\n]*")/g;
+const quoted = t => [...String(t).matchAll(QUOTED)].some(m => m[0].replace(/^["“]|["”]$/g, '').trim().split(/\s+/).length >= 3);
+const HELD = '(A passage that quotes someone is kept with the delivery until it may be shown.)';
 function guard(md, file) {
   if (!md || publicWords || PREVIEW || REVIEWED.has(file)) return md;
-  return md.replace(/^>.*$/gm, '> (A quotation, kept with the delivery until the speaker agrees it may be shown.)')
-    .replace(QUOTED, q => q.replace(/^["\u201c]|["\u201d]$/g, '').trim().split(/\s+/).length >= 3 ? '(words kept with the delivery)' : q);
+  // whole blocks, not holes: a paragraph, list or quote that quotes three or more words is withheld as one line,
+  // and consecutive withheld blocks share that line; headings stay
+  const out = [];
+  for (const blk of md.replace(/\r/g, '').split(/\n\s*\n/)) {
+    const lines = blk.split('\n'); const head = /^#{1,6}\s/.test(lines[0]) ? lines.shift() : null;
+    const body = lines.join('\n');
+    if (head) out.push(head);
+    if (!body.trim()) continue;
+    if (/^>/m.test(body) || quoted(body)) { if (out[out.length - 1] !== HELD) out.push(HELD); }
+    else out.push(body);
+  }
+  return out.join('\n\n');
 }
+const guardText = t => (publicWords || PREVIEW || !quoted(t)) ? t : t.replace(QUOTED, q => q.replace(/^["“]|["”]$/g, '').trim().split(/\s+/).length >= 3 ? q.replace(/["“”]/g, '') : q);
 function long(md) {
   if (!md) return '';
   md = md.replace(/^#\s.*\n/, '');
@@ -187,7 +204,7 @@ const items = !showMedia ? [] : (d.result || []).filter(r => !inVault(r)).map(r 
 let made = d.result_intro ? `<p>${inline(d.result_intro)}</p>\n` : '';
 if ((d.stage || {}).note) made += `<div class="play">${(d.stage || {}).href ? `<a class="btn" href="${esc(d.stage.href)}">${esc(d.stage.label || 'Play it')}</a>` : ''}<p>${inline(d.stage.note)}</p></div>\n`;
 const list = `<ul class="made">${(d.result || []).map(r => `<li>${esc(r.title || path.basename(r.file))}${r.caption ? `: <span class="meta">${inline(r.caption)}</span>` : ''}</li>`).join('')}</ul>`;
-if (!showMedia) made += `<p class="held">Kept in the delivery's private vault until it is signed off.</p>\n${list}`;
+if (!showMedia) made += `<p class="held">${inline(d.held_note || "Kept in the delivery's private vault until it is signed off.")}</p>\n${list}`;
 else {
   if (!signoff && draft) made += `<p class="meta">Shown before sign-off because ${esc(draft.by)} allowed it on ${esc(draft.at || '')} (${inline(draft.source)}).</p>\n`;
   const vaulted = (d.result || []).filter(inVault);
@@ -270,8 +287,8 @@ section('cost', 'What it cost', cost);
 // 6. The checks
 const checksMd = read('checks.md');
 // "Verify this" (audience panel, pass 1; intro: template copy v4, Workshop 7de9207): every claim a reviewer can check for themselves, with where to check it
-const verify = (d.verify || []).length ? `<h3>Verify this</h3>\n<p>Each claim you can check for yourself, and where.</p>\n<div class="table" tabindex="0" role="region" aria-label="Verify this"><table><thead><tr><th scope="col">Claim</th><th scope="col">Result</th><th scope="col">Check it here</th></tr></thead><tbody>${d.verify.map(v => `<tr><td>${inline(v.what)}</td><td>${inline(v.result || '')}</td><td>${inline(v.where || '')}</td></tr>`).join('')}</tbody></table></div>` : '';
-const caught = (d.caught || []).length ? `<ul class="caught">${d.caught.map(c => `<li>Caught: ${inline(c.what)}, fixed in <code>${esc(c.commit)}</code>.</li>`).join('')}</ul>\n` : '';
+const verify = (d.verify || []).length ? `<h3>Verify this</h3>\n<p>Each claim you can check for yourself, and where.</p>\n<div class="table" tabindex="0" role="region" aria-label="Verify this"><table><thead><tr><th scope="col">Claim</th><th scope="col">Result</th><th scope="col">Check it here</th></tr></thead><tbody>${d.verify.map(v => `<tr><td>${inline(guardText(v.what))}</td><td>${inline(guardText(v.result || ''))}</td><td>${inline(v.where || '')}</td></tr>`).join('')}</tbody></table></div>` : '';
+const caught = (d.caught || []).length ? `<ul class="caught">${d.caught.map(c => `<li>Caught: ${inline(guardText(c.what))}, fixed in <code>${esc(c.commit)}</code>.</li>`).join('')}</ul>\n` : '';
 section('checks', 'The checks', `${caught}<p>A second agent checked it against the definition of done before sign-off.</p>\n${checksMd ? long(guard(checksMd, 'checks.md')) : '<p>No checks recorded yet.</p>'}\n${verify}`);
 
 // 7. Where it was posted
