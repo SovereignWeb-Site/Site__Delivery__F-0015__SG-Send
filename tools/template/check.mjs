@@ -143,6 +143,19 @@ else {
     const pw = win(html);
     for (const w of said) { const n = [...win(w)].filter(x => pw.has(x)).length; if (n) bad(index, `shows the asker's words (${n} ten-word window${n === 1 ? '' : 's'}) but request.json does not set "public_words": true`); }
   }
+  // quoted words in rendered Markdown (scope, flow, checks, replicate, making-of): without public_words, three or more
+  // quoted words or a block quote in those sections means a person's words may be on the page (the editor, 18:44Z)
+  if (!/data-public-words="1"/.test(html) && !/\bdata-preview="1"/.test(html)) {
+    const reviewed = new Set((((dj.quotes_reviewed || {}).files) || []));
+    const parts = { asked: /<section id="asked"[\s\S]*?<\/section>/, checks: /<section id="checks"[\s\S]*?<\/section>/, how: /<section id="how"[\s\S]*?<\/section>/ };
+    for (const [k, re] of Object.entries(parts)) {
+      let body = ((html.match(re) || [''])[0]).replace(/<table[\s\S]*?<\/table>/g, '').replace(/<code>[\s\S]*?<\/code>/g, '');
+      if (k === 'how' && reviewed.has('making-of.md')) body = body.split('<h3>The story</h3>')[0];
+      const q = [...body.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').matchAll(/(\u201c[^\u201d]*\u201d|"[^"]*")/g)].filter(m => m[0].replace(/["\u201c\u201d]/g, '').trim().split(/\s+/).length >= 3);
+      if (q.length) bad(index, `${q.length} quotation(s) of three or more words in "${k}" while public_words is not true: ${q[0][0].slice(0, 60)}`);
+      if (/<blockquote(?![^>]*class="words")/.test(body) && !/kept with the delivery until the speaker agrees/.test(body)) bad(index, `a block quote in "${k}" while public_words is not true`);
+    }
+  }
   if (showMedia && !/class="results"[\s\S]*?(<img|<video|class="dl")/.test(html) && !/class="vault-items"/.test(html)) bad(index, 'the "What we made" section shows no result (image, video or download)');
   if (!showMedia) {
     if (/<(img|video|audio)\b/i.test(html.split(/<section id="asked"/)[0].split(/<section id="made"/)[1] || '')) bad(index, 'result media shown before sign-off without a publish_draft record');

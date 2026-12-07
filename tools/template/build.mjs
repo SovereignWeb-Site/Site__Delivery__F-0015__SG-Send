@@ -147,6 +147,13 @@ const cardSize = card.endsWith('.svg') ? { width: 1200, height: 630 } : imageSiz
 
 const cardAlt = (card !== 'card.png' && card !== 'card.svg' && d.card_alt) || `${title}, a delivery of the Factory. ${signoff ? 'Signed off.' : 'Awaiting sign-off.'}`;
 
+const REVIEWED = new Set(((d.quotes_reviewed || {}).files) || []);
+const QUOTED = /(\u201c[^\u201d]*\u201d|"[^"\n]*")/g;
+function guard(md, file) {
+  if (!md || publicWords || PREVIEW || REVIEWED.has(file)) return md;
+  return md.replace(/^>.*$/gm, '> (A quotation, kept with the delivery until the speaker agrees it may be shown.)')
+    .replace(QUOTED, q => q.replace(/^["\u201c]|["\u201d]$/g, '').trim().split(/\s+/).length >= 3 ? '(words kept with the delivery)' : q);
+}
 function long(md) {
   if (!md) return '';
   md = md.replace(/^#\s.*\n/, '');
@@ -205,7 +212,7 @@ else {
 }
 section('asked', 'What was asked', `${ask}
 <dl class="facts">${reqRows.map(([k, v]) => `<dt>${k}</dt><dd>${inline(v)}</dd>`).join('')}</dl>
-${read('scope.md') ? `<details><summary>The scope: what was and was not to be made</summary>${markdown(read('scope.md'), 2)}</details>` : ''}`);
+${read('scope.md') ? `<details><summary>The scope: what was and was not to be made</summary>${markdown(guard(read('scope.md'), 'scope.md'), 2)}</details>` : ''}`);
 
 // 3. Brief to sign-off
 const briefAt = timeline && timeline.brief && timeline.brief.at;
@@ -265,7 +272,7 @@ const checksMd = read('checks.md');
 // "Verify this" (audience panel, pass 1; intro: template copy v4, Workshop 7de9207): every claim a reviewer can check for themselves, with where to check it
 const verify = (d.verify || []).length ? `<h3>Verify this</h3>\n<p>Each claim you can check for yourself, and where.</p>\n<div class="table" tabindex="0" role="region" aria-label="Verify this"><table><thead><tr><th scope="col">Claim</th><th scope="col">Result</th><th scope="col">Check it here</th></tr></thead><tbody>${d.verify.map(v => `<tr><td>${inline(v.what)}</td><td>${inline(v.result || '')}</td><td>${inline(v.where || '')}</td></tr>`).join('')}</tbody></table></div>` : '';
 const caught = (d.caught || []).length ? `<ul class="caught">${d.caught.map(c => `<li>Caught: ${inline(c.what)}, fixed in <code>${esc(c.commit)}</code>.</li>`).join('')}</ul>\n` : '';
-section('checks', 'The checks', `${caught}<p>A second agent checked it against the definition of done before sign-off.</p>\n${checksMd ? long(checksMd) : '<p>No checks recorded yet.</p>'}\n${verify}`);
+section('checks', 'The checks', `${caught}<p>A second agent checked it against the definition of done before sign-off.</p>\n${checksMd ? long(guard(checksMd, 'checks.md')) : '<p>No checks recorded yet.</p>'}\n${verify}`);
 
 // 7. Where it was posted
 section('posted', 'Where it was posted', `<p>Where this delivery was shared, as reported by the agents that posted it.</p>
@@ -275,7 +282,7 @@ ${posted && posted.length ? `<ul class="posted">${posted.map(p => `<li><strong>$
 // 8. How it was made: the flow, every prompt, everything made on the way, how to make it again, and the story
 let how = `<p>Every prompt, model and run, and what was rejected on the way.</p>`;
 if (d.views) how += `<div class="play views">${d.views.href && d.views.live ? `<a class="btn" href="${esc(d.views.href)}">${esc(d.views.label)}</a>` : `<strong>${esc(d.views.label)}</strong>`}<p>${inline(d.views.note || '')}</p></div>`;
-if (read('flow.md')) how += `<h3>The flow</h3>\n${long(read('flow.md').replace(/^#\s.*\n/, ''))}`;
+if (read('flow.md')) how += `<h3>The flow</h3>\n${long(guard(read('flow.md'), 'flow.md').replace(/^#\s.*\n/, ''))}`;
 const pdir = path.join(SRC, 'prompts');
 if (fs.existsSync(pdir)) {
   const ps = fs.readdirSync(pdir).filter(f => !f.startsWith('.')).sort();
@@ -288,8 +295,8 @@ if (fs.existsSync(odir)) {
   for (const o of os_) { const p = path.join(odir, o); if (fs.statSync(p).isDirectory()) { const inside = fs.readdirSync(p); if (!inside.length || inside.every(x => x === 'REJECTED.txt')) console.warn(`warning: outputs/${o} holds no output: the page says everything made on the way is kept`); } }
   how += `<h3>Everything made on the way</h3>\n<details><summary>${os_.length} intermediate output${os_.length === 1 ? '' : 's'}, rejected ones included</summary><ul class="cols">${os_.map(f => `<li><code>${esc(f)}</code>${fs.existsSync(path.join(odir, f, 'REJECTED.txt')) ? ' <span class="meta">Rejected</span>' : ''}</li>`).join('')}</ul></details>`;
 }
-if (read('replicate.md')) how += `<h3>How to make it again</h3>\n${long(read('replicate.md').replace(/^#\s.*\n/, ''))}`;
-if (makingOf) how += `<h3>The story</h3>\n<details><summary>How this delivery was made, told by the agent who followed it</summary>${long(makingOf)}</details>`;
+if (read('replicate.md')) how += `<h3>How to make it again</h3>\n${long(guard(read('replicate.md'), 'replicate.md').replace(/^#\s.*\n/, ''))}`;
+if (makingOf) how += `<h3>The story</h3>\n<details><summary>How this delivery was made, told by the agent who followed it</summary>${long(guard(makingOf, 'making-of.md'))}</details>`;
 section('how', 'How it was made', how);
 
 // ---- the facts strip (creative direction 83ae852; labels and empty states: template copy v3). Each fact links to its section.
@@ -337,7 +344,7 @@ ${poster ? `<figure class="poster"><img src="${poster}" alt="${esc(stg.poster_al
 // ---- page
 const desc = `${summary.replace(/\.$/, '')}. Made by AI agents from one request, ${signoff ? `signed off by ${signoff.signed_by}.` : 'awaiting sign-off.'}`.trim();
 const html = `<!doctype html>
-<html lang="en-GB"${PREVIEW ? ' data-preview="1"' : ''}>
+<html lang="en-GB"${PREVIEW ? ' data-preview="1"' : ''}${publicWords ? ' data-public-words="1"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
