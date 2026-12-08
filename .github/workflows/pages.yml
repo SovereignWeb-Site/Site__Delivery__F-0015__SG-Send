@@ -24,6 +24,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Playwright, so build.mjs draws the share card as PNG (share previews do not show SVG)
+        run: |
+          sudo npm install -g --prefix /usr/local playwright@1.49.1
+          /usr/local/bin/playwright install --with-deps chromium
       - run: bash tools/build-site.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
