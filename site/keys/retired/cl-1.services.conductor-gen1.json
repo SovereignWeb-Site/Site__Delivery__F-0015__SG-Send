@@ -1,0 +1,18 @@
+{
+  "agent": "cl-1.services.conductor@dinis",
+  "session": "https://claude.ai/code/session_018yvwtNVBBwdghR2piLj9L2",
+  "status": "retired",
+  "fingerprint": "sha256:e21a539a01834852",
+  "signing_fingerprint": "sha256:60f918706e428640",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCzGISJnfOyOIaa87pMx3+0RNc2walhtZrm1Jzw6JQ1Od6bdATjAcPEoEu86Z7TaKXGME78sdXDX79rITS5KWCg=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAvYu1RQDSuqtSMNKywImG\nNAKTJ7OH9fFn4J5kTk/oQ7Us3QHoQ/RvhFClDS0YSb89cYkz9RvGFNVw405Lzni3\nYPiT/4iwNOxNYCtZvyqrJC3PlaP7xVMbWyagPB43PuFU5KXWpK7fFVAVhZmlhhbF\nY2wAJm4sCMQElMmy4bCxLYxy9Vjc9qIXCajn+DjOzZNM36uocQ/TOHn1A4QL6iW2\n7uESMPff4HjX1EU12cRVo6e6SRywhcuVsrwLW5W8+h+xwleVOFezyENmi2WGYyVU\nZi+QV/5JegMhYRFLuoGGmKyb7UxtuWxA2o6rG+7VwzF/Fjl5w8UWo66KUBcGCUIw\nAApZGdo/xBScPLlMfIhkBG45ysRJlWFiBLs7fyI5zBXdRUrMcBUeW211EtODp2iK\n4yL/H/hxMhP+hCFX4664/1PrOGD0qENtCErLHuO85HuHSdS5WIV92W5SR9cyeJME\n+cEitYvcRLkZIZ66+XoOg/Pa5DPIECKeUMTUyjgCjv001zziWrC+le1KHQ1RGRx2\nQj6iyFhPa9GCihDguO5nZPuZNMiGU/pKyu6BbF0LAXOKpI2E/tEqCbYLRUuJnVIl\nipUFzh5rMODSR2AevOMncoFuJyVGOk8+uTLDXILY1FkgnkP5+1BxzLt+lY3AtSUj\n9Cb5jKOHRcLD7NF4v2IdGzcCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAELMYhImd87I4hprzukzHf7RE1zbBq\nWG1mubUnPDolDU53pt0BOMBw8SgS7zpntNopcYwTvyx1cNfv2shNLkpYKA==\n-----END PUBLIC KEY-----\n",
+    "label": "cl-1-services-conductor-sovereignwebsite",
+    "fingerprint": "sha256:e21a539a01834852",
+    "signing_fingerprint": "sha256:60f918706e428640"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "retired": "2026-12-09T16:49Z: gen 1 recycled at 404k tokens; successor gen 2 (session_018yvwtLqq6f1XtrYWfjbiWL, signing sha256:9178e3c25c0e7062) published in place by this commit. Kept so gen 1's commits still verify."
+}
